@@ -177,7 +177,7 @@ const AddLearningQuestions = ({
       } catch (e) {
         if (!cancelled) {
           setMoodleCourseContents([]);
-          setMoodleCourseContentsError('Failed to load Moodle course contents.');
+          setMoodleCourseContentsError('Failed to load course contents.');
         }
       } finally {
         if (!cancelled) {

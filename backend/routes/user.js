@@ -114,13 +114,6 @@ router.put("/externalPlatformKeys", async (req, res) => {
       }
     }
 
-    // LMS connection is user-scoped and tied to the aiBeacon credentials.
-    // Reset cached value whenever the key is rotated/changed.
-    if (Object.prototype.hasOwnProperty.call(incoming, "aiBeaconApiKey")) {
-      user.lmsConnectionId = null;
-      hasUpdates = true;
-    }
-
     if (!hasUpdates) {
       return res.status(400).json({ error: "No updatable fields provided" });
     }

@@ -4,7 +4,7 @@ const {
   createAiBeaconApiClientForUser,
 } = require("../clients/aiBeacon.client");
 const {
-  extractAvailableCourses,
+  extractOverviewCourses,
   extractSyncedCourses,
   extractCourseContents,
   extractCourseContentIds,
@@ -159,34 +159,9 @@ router.get("/courses", async (req, res) => {
   try {
     const userId = req.user && req.user._id;
     const client = await createAiBeaconApiClientForUser(userId);
-    const lmsConnectionId = await resolveLmsConnectionId({ userId, client });
-    if (!lmsConnectionId) {
-      return res.status(404).json({ error: "No LMS connection found" });
-    }
+    const overview = await client.get("/api/courses/overview");
 
-    let rawAvailable;
-    try {
-      rawAvailable = await client.get(
-        `/api/courses/${encodeURIComponent(lmsConnectionId)}/available`
-      );
-    } catch (error) {
-      // Cached ID may be stale; refresh once and retry.
-      const refreshedLmsConnectionId = await resolveLmsConnectionId({
-        userId,
-        client,
-        forceRefresh: true,
-      });
-      if (!refreshedLmsConnectionId) {
-        return res.status(404).json({ error: "No LMS connection found" });
-      }
-      rawAvailable = await client.get(
-        `/api/courses/${encodeURIComponent(refreshedLmsConnectionId)}/available`
-      );
-    }
-
-    const courses = extractAvailableCourses(rawAvailable);
-
-    return res.json({ courses });
+    return res.json({ courses: extractOverviewCourses(overview?.courses) });
   } catch (error) {
     return res.status(500).json({
       error: error.message || "Failed to fetch courses",
@@ -268,7 +243,7 @@ router.post("/courses/:courseId/sync", async (req, res) => {
 
     const client = await createAiBeaconApiClientForUser(userId);
 
-    const lmsConnectionId = await resolveLmsConnectionId({ userId, client });
+    const lmsConnectionId = await resolveLmsConnectionId({ client });
     if (!lmsConnectionId) {
       return res.status(404).json({ error: "No LMS connection found" });
     }

@@ -28,6 +28,11 @@ const MULTIPLE_CHOICES_QUESTION_TYPE = "checkbox";
 // These are usually fast, but may take longer with a lot of context.
 const DEFAULT_POLLING_TIMEOUT_MS = 5 * 60 * 1000;
 const DEFAULT_POLLING_INTERVAL_MS = 2000;
+// An analysis job keeps running when a status check fails, so only give up after this many
+// failed checks in a row.
+const MAX_CONSECUTIVE_POLLING_FAILURES = 5;
+// Attempts to start a job when no connection to AI Beacon could be opened.
+const MAX_JOB_START_ATTEMPTS = 3;
 
 // Course improvement report: up to ~15 min of generation, plus 2-3 min of cold start.
 const COURSE_IMPROVEMENT_POLLING_TIMEOUT_MS = 30 * 60 * 1000;
@@ -91,13 +96,27 @@ function extractSummaryFromCoachFeedbackAnalysis(analysis) {
   return String(analysis?.summary ?? "").trim();
 }
 
-function extractAvailableCourses(rawAvailable) {
-  if (!Array.isArray(rawAvailable)) return [];
+/**
+ * Maps the courses of the AI Beacon course overview (manual and LMS courses).
+ * `courseAiBeaconId` is null for LMS courses not imported yet, `courseMoodleId` is null for
+ * manual courses. `id` is unique across sources, as AI Beacon and Moodle ids can collide.
+ */
+function extractOverviewCourses(rawCourses) {
+  if (!Array.isArray(rawCourses)) return [];
 
-  return rawAvailable.map((course) => ({
-    id: String(course?.id ?? "").trim(),
-    name: String(course?.displayname ?? course?.fullname ?? course?.shortname ?? "").trim(),
-  }));
+  return rawCourses.map((course) => {
+    const source = String(course?.source ?? "").trim();
+    const courseAiBeaconId = String(course?.id ?? "").trim() || null;
+    const courseMoodleId = String(course?.lms_course_id ?? "").trim() || null;
+
+    return {
+      id: `${source}:${courseAiBeaconId ?? courseMoodleId}`,
+      source,
+      courseAiBeaconId,
+      courseMoodleId,
+      name: String(course?.fullname || course?.shortname || "").trim(),
+    };
+  });
 }
 
 function isCourseProcessingDone(status) {
@@ -157,30 +176,11 @@ async function waitForCourseProcessingCompletion({ client, courseId }) {
   return { done: false, unsupported: false, status: lastStatus };
 }
 
-async function resolveLmsConnectionId({ userId, client, forceRefresh = false }) {
-  const user = await Users.findById(userId).select("lmsConnectionId");
-  if (!user) {
-    throw new Error("User not found");
-  }
-
-  if (!forceRefresh && user.lmsConnectionId) {
-    return String(user.lmsConnectionId);
-  }
-
+async function resolveLmsConnectionId({ client }) {
   const connections = await client.get("/api/courses/connections");
   const lmsConnectionId = connections?.[0]?.id;
 
-  if (!lmsConnectionId) {
-    return null;
-  }
-
-  const normalizedId = String(lmsConnectionId);
-  if (user.lmsConnectionId !== normalizedId) {
-    user.lmsConnectionId = normalizedId;
-    await user.save();
-  }
-
-  return normalizedId;
+  return lmsConnectionId ? String(lmsConnectionId) : null;
 }
 
 function extractSyncedCourses(syncResult) {
@@ -333,9 +333,21 @@ async function pollAnalysisJobForResult({
 }) {
   const jobPath = `/api/analysis/course/${encodeURIComponent(courseId)}/jobs/${encodeURIComponent(jobId)}`;
   const startedAt = Date.now();
+  let consecutiveFailures = 0;
 
   while (true) {
-    const jobResponse = await client.get(jobPath);
+    let jobResponse = null;
+    try {
+      jobResponse = await client.get(jobPath);
+      consecutiveFailures = 0;
+    } catch (error) {
+      // Retry network errors and server errors; a 4xx would fail the same way again.
+      const isRetryable = !(error instanceof AiBeaconApiError) || error.status >= 500;
+      consecutiveFailures += 1;
+      if (!isRetryable || consecutiveFailures >= MAX_CONSECUTIVE_POLLING_FAILURES) {
+        throw error;
+      }
+    }
     const status = String(jobResponse?.status || "").toLowerCase();
 
     if (status === AI_BEACON_JOB_STATUS.FAILED) {
@@ -376,6 +388,24 @@ async function pollAnalysisJobForResult({
 }
 
 /**
+ * POSTs the request starting a job, retrying on a connection timeout only: nothing was sent
+ * then, so retrying cannot start the job twice.
+ */
+async function postJobStart({ client, startPath, startPayload }) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await client.post(startPath, startPayload);
+    } catch (error) {
+      const isConnectTimeout = error?.cause?.code === "UND_ERR_CONNECT_TIMEOUT";
+      if (!isConnectTimeout || attempt >= MAX_JOB_START_ATTEMPTS) {
+        throw error;
+      }
+      await sleep(DEFAULT_POLLING_INTERVAL_MS);
+    }
+  }
+}
+
+/**
  * Starts an analysis job (POST) and polls its status (GET) until the result is available.
  * Shared by question generation, coach feedback and course improvements.
  *
@@ -399,7 +429,7 @@ async function runCourseAnalysisJob({
     throw new Error("courseId is required");
   }
 
-  const startResponse = await client.post(startPath, startPayload);
+  const startResponse = await postJobStart({ client, startPath, startPayload });
 
   const jobId = String(startResponse?.job_id ?? "").trim();
   if (!jobId) {
@@ -1046,7 +1076,7 @@ async function createReadOnlyApiKeyForUser(userId) {
 }
 
 module.exports = {
-  extractAvailableCourses,
+  extractOverviewCourses,
   extractSyncedCourses,
   extractCourseContents,
   extractCourseContentIds,

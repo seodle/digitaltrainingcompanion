@@ -3592,7 +3592,7 @@
     },
     {
         "term": "label_course_improvements_comprehension",
-        "definition": "Comprehension",
+        "definition": "Understanding",
         "context": "label_course_improvements_comprehension",
         "term_plural": "",
         "reference": "",
@@ -5799,6 +5799,15 @@
         "term": "purpose_Student learning outcomes",
         "definition": "Assesses student learning outcomes related to this training.",
         "context": "Transactional email",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "label_no_courses_available",
+        "definition": "No course found. Upload your course on AI Beacon to select it here.",
+        "context": "shown in the new monitoring dialog when the teacher has no course",
         "term_plural": "",
         "reference": "",
         "comment": "",

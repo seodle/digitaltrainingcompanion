@@ -66,6 +66,13 @@ const CourseImprovementStatus = {
     TIMEOUT: "timeout",
 }
 
+/** `source` of a course in the AI Beacon course overview. */
+const CourseSource = {
+    MANUAL: "manual",
+    LMS: "lms",
+    LMS_UNSYNCED: "lms_unsynced",
+}
+
 /** `kind` of a `comprehension` entry in the AI Beacon improvement report. */
 const ComprehensionKind = {
     GRADED_CHOICE: "graded_choice",
@@ -97,4 +104,4 @@ const LearningType = {
     ATTITUDE: "Attitude"
 }
 
-module.exports = {OptionTypes, AssessmentType, ASSESSMENT_TYPES_BY_USER, TEACHER_ASSESSMENT_TYPES, ASSESSMENT_TYPE_ORDER, LEARNING_ASSESSMENT_TYPES, UserType, CourseImprovementStatus, ComprehensionKind, QuestionType, LogType, LearningType, AdoptionType};
+module.exports = {OptionTypes, AssessmentType, ASSESSMENT_TYPES_BY_USER, TEACHER_ASSESSMENT_TYPES, ASSESSMENT_TYPE_ORDER, LEARNING_ASSESSMENT_TYPES, UserType, CourseImprovementStatus, CourseSource, ComprehensionKind, QuestionType, LogType, LearningType, AdoptionType};

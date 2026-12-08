@@ -60,7 +60,6 @@ const userSchema = new mongoose.Schema({
     aiBeaconApiKeyCreatedAt: { type: Date, default: null },
     aiBeaconReadOnlyApiKey: { type: String, default: null, select: false },
     aiBeaconReadOnlyApiKeyCreatedAt: { type: Date, default: null },
-    lmsConnectionId: { type: String, default: null },
     sharingCodeRedeemed: { type: [String], default: [] },
     termsAccepted: { type: Boolean, required: true, default: false },
     language: { type: String, default: "en" }

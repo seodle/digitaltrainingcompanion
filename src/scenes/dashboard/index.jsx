@@ -37,7 +37,7 @@ import { FRONTEND_URL, BACKEND_URL } from "../../config";
 import { useMessageService } from '../../services/MessageService';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuthUser } from '../../contexts/AuthUserContext';
-import { ASSESSMENT_TYPES_BY_USER, OptionTypes, UserType } from '../../utils/enums';
+import { ASSESSMENT_TYPES_BY_USER, OptionTypes, UserType, CourseSource } from '../../utils/enums';
 
 const MonitoringActionCard = ({ onCreate, onImport, getMessage }) => (
   <Card
@@ -259,9 +259,6 @@ const Dashboard = () => {
     if (!openMonitoringDialog) return;
     if (!showCourseField) return;
 
-    // If we already loaded courses for this modal session, reuse them.
-    if (courseOptions.length > 0) return;
-
     const token = localStorage.getItem("token");
     if (!token) {
       setCoursesError("No authentication token available.");
@@ -402,18 +399,20 @@ const Dashboard = () => {
   try {
     const token = localStorage.getItem("token");
 
+    const selectedCourse = showCourseField
+      ? courseOptions.find(c => c.id === newMonitoringCourseId)
+      : undefined;
+
     const newMonitoring = {
       orderId: monitorings.length + 1,
       userId: currentUser._id,
       name: newMonitoringName,
       description: newMonitoringDescription,
-      courseMoodleId: showCourseField && newMonitoringCourseId ? newMonitoringCourseId : null,
-      courseName:
-        showCourseField && newMonitoringCourseId
-          ? courseOptions.find(c => c.id === newMonitoringCourseId)?.name || null
-          : null,
-      courseAiBeaconId: null,
-      courseSyncedAt: null,
+      courseMoodleId: selectedCourse?.courseMoodleId ?? null,
+      courseName: selectedCourse?.name || null,
+      courseAiBeaconId: selectedCourse?.courseAiBeaconId ?? null,
+      // Manual courses are uploaded to AI Beacon directly, so there is nothing to sync.
+      courseSyncedAt: selectedCourse?.source === CourseSource.MANUAL ? new Date() : null,
       creationDate: new Date(),
       lastModification: new Date(),
       options: [
@@ -814,6 +813,11 @@ const Dashboard = () => {
                       <Alert severity="error">{coursesError}</Alert>
                     </Box>
                   )}
+                  {!coursesLoading && !coursesError && courseOptions.length === 0 && (
+                    <Box mt="10px">
+                      <Alert severity="info">{getMessage("label_no_courses_available")}</Alert>
+                    </Box>
+                  )}
                 </Box>
               )}
               {error && error !== getMessage("sandbox_user_monitoring_limit") && (
@@ -1000,7 +1004,8 @@ const Dashboard = () => {
                   isSyncingCourse={isSyncingCourse}
                   showSyncCourseButton={
                     showCourseField &&
-                    !!selectedMonitoring?.courseMoodleId
+                    // The table shows the current monitoring, which can differ from the expanded one.
+                    !!monitorings.find(m => m._id === currentMonitoringId)?.courseMoodleId
                   }
                   currentAssessmentId={currentAssessmentId}
                   setCurrentAssessmentId={setCurrentAssessmentId}

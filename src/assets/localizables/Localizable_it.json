@@ -5803,5 +5803,14 @@
         "reference": "",
         "comment": "",
         "fuzzy": 1
+    },
+    {
+        "term": "label_no_courses_available",
+        "definition": "Nessun corso trovato. Carica il tuo corso su AI Beacon per selezionarlo qui.",
+        "context": "shown in the new monitoring dialog when the teacher has no course",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
     }
 ]
