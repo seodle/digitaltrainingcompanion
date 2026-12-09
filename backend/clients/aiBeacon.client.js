@@ -1,6 +1,6 @@
 const Users = require("../models/userModel");
 
-const DEFAULT_BASE_URL = "https://api.aibeacon.kooistra.ch";
+const DEFAULT_BASE_URL = "https://api.aibeacon.airs.iadsf.ch";
 
 class AiBeaconApiError extends Error {
   constructor({ message, status, url, responseBody }) {
