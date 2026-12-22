@@ -6,7 +6,7 @@ const logoSvg = fs.readFileSync('./assets/logo.svg', 'utf8');
 const axios = require('axios');
 const { BACKEND_URL } = require('../config');
 const { getUserWithId } = require('../services/userService');
-const groupByWorkshop = require('./groupByWorkshop');
+const groupByWorkshop = require('./reportUtils');
 const { ASSESSMENT_TYPE_ORDER } = require('../models/assessmentModel');
 
 

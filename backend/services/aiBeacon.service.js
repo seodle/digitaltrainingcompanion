@@ -3,7 +3,7 @@ const Monitoring = require("../models/monitoringModel");
 const Assessment = require("../models/assessmentModel");
 const Response = require("../models/responseModel");
 const CourseImprovement = require("../models/courseImprovementModel");
-const sleep = require("../utils/sleep");
+const { sleep } = require("../utils/commonUtils");
 const {
   AiBeaconApiError,
   createAiBeaconApiClientForUser,

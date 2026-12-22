@@ -21,6 +21,10 @@ const AssessmentType = {
     STUDENT_LEARNING_OUTCOMES: "Student learning outcomes",
 }
 
+// Consent/pre/post forms created automatically for research monitorings; never created by users.
+// Kept out of `AssessmentType` on purpose: some screens list every entry of that enum (e.g. AddLog).
+const RESEARCH_ASSESSMENT_TYPE = "Research";
+
 const UserType = {
     TEACHER: "Teacher",
     TEACHER_TRAINER: "Teacher-trainer",
@@ -46,11 +50,13 @@ const ASSESSMENT_TYPES_BY_USER = {
     ],
 };
 
-const TEACHER_ASSESSMENT_TYPES = ASSESSMENT_TYPES_BY_USER[UserType.TEACHER];
+// Types visible to teachers and answered by students. "Research" is included here, but not in
+// ASSESSMENT_TYPES_BY_USER above (that one feeds the creation dropdown, and Research is never created manually).
+const TEACHER_ASSESSMENT_TYPES = [...ASSESSMENT_TYPES_BY_USER[UserType.TEACHER], RESEARCH_ASSESSMENT_TYPE];
 
 // Canonical display order of all assessment types (1-based)
 const ASSESSMENT_TYPE_ORDER = Object.fromEntries(
-    ASSESSMENT_TYPES_BY_USER[UserType.TEACHER_TRAINER].map((type, index) => [type, index + 1])
+    [...ASSESSMENT_TYPES_BY_USER[UserType.TEACHER_TRAINER], RESEARCH_ASSESSMENT_TYPE].map((type, index) => [type, index + 1])
 );
 
 // Assessment types that evaluate learning (knowledge / skills / attitudes)
@@ -104,4 +110,4 @@ const LearningType = {
     ATTITUDE: "Attitude"
 }
 
-module.exports = {OptionTypes, AssessmentType, ASSESSMENT_TYPES_BY_USER, TEACHER_ASSESSMENT_TYPES, ASSESSMENT_TYPE_ORDER, LEARNING_ASSESSMENT_TYPES, UserType, CourseImprovementStatus, CourseSource, ComprehensionKind, QuestionType, LogType, LearningType, AdoptionType};
+module.exports = {OptionTypes, AssessmentType, RESEARCH_ASSESSMENT_TYPE, ASSESSMENT_TYPES_BY_USER, TEACHER_ASSESSMENT_TYPES, ASSESSMENT_TYPE_ORDER, LEARNING_ASSESSMENT_TYPES, UserType, CourseImprovementStatus, CourseSource, ComprehensionKind, QuestionType, LogType, LearningType, AdoptionType};

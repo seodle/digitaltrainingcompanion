@@ -1,9 +1,25 @@
+const mongoose = require('mongoose');
 const Response = require('../models/responseModel');
 const User = require('../models/userModel');
 const Assessment = require('../models/assessmentModel');
+const Monitoring = require('../models/monitoringModel');
 const { UserType } = User;
-const { STUDENT_ASSESSMENT_TYPES } = Assessment;
+const { STUDENT_ASSESSMENT_TYPES, RESEARCH_ASSESSMENT_TYPE, ResearchRole } = Assessment;
+const { httpError } = require('../utils/commonUtils');
 
+
+
+/**
+ * Ids of the research assessments matching a filter. Research answers belong to the researchers:
+ * no user action (answers deletion, account deletion) deletes them.
+ *
+ * @param {Object} filter - Assessment filter, e.g. { monitoringId } or { userId }.
+ * @returns {Promise<Array>} The research assessment ids.
+ */
+const findResearchAssessmentIds = async (filter) => {
+  const researchAssessments = await Assessment.find({ ...filter, type: RESEARCH_ASSESSMENT_TYPE }).select('_id');
+  return researchAssessments.map((assessment) => assessment._id);
+};
 
 /**
  * Get answers from a given assessmentId, filtered by requester role if needed.
@@ -59,7 +75,11 @@ const getAnswersFromAssessmentId = async (assessmentId, requesterId) => {
  */
 const deleteAnswersFromMonitoring = async (monitoringId) => {
   try {
-    const deletedResponses = await Response.deleteMany({ monitoringId: monitoringId });
+    const researchAssessmentIds = await findResearchAssessmentIds({ monitoringId });
+    const deletedResponses = await Response.deleteMany({
+      monitoringId: monitoringId,
+      assessmentId: { $nin: researchAssessmentIds }
+    });
 
     if (deletedResponses) {
       return { message: "All answers from monitoring deleted successfully" };
@@ -80,6 +100,10 @@ const deleteAnswersFromMonitoring = async (monitoringId) => {
  * @returns {Promise<Object>} A promise that resolves to an object containing a message indicating the deletion success or an error message.
  */
 const deleteAnswersFromAssessment = async (assessmentId, userId) => {
+  // Research answers belong to the researchers: they are never deleted
+  if (await Assessment.exists({ _id: assessmentId, type: RESEARCH_ASSESSMENT_TYPE })) {
+    throw httpError(403, "Answers of research assessments cannot be deleted");
+  }
 
   try {
     const deletedResponses = await Response.deleteMany({ assessmentId: assessmentId, userId: userId });
@@ -103,7 +127,8 @@ const deleteAnswersFromAssessment = async (assessmentId, userId) => {
  */
 const deleteAnswersFromUserId = async (userId) => {
   try {
-    const deletedResponses = await Response.deleteMany({ userId: userId });
+    const researchAssessmentIds = await findResearchAssessmentIds({ userId });
+    const deletedResponses = await Response.deleteMany({ userId: userId, assessmentId: { $nin: researchAssessmentIds } });
 
     if (deletedResponses) {
       return { message: "Answers deleted successfully" };
@@ -165,4 +190,94 @@ const getLastResponseByUserId = async (userId) => {
   }
 };
 
-module.exports = { deleteAnswersFromMonitoring, deleteAnswersFromAssessment, deleteAnswersFromUserId, getAnswersFromAssessmentId, getPseudoByAssessmentIds, getLastResponseByUserId };
+/**
+ * Whether a submitted consent form says "yes". The "yes" answer is the FIRST choice of the consent question
+ * as stored in the database (not what the client sends), so it does not depend on the language of the form.
+ * @param {Object} assessment - the consent assessment (with its questions)
+ * @param {Array} survey - the submitted survey items
+ * @returns {boolean} true for "yes", false for "no"
+ * @throws 400 if the form was not answered with one of its choices
+ */
+const isConsentGiven = (assessment, survey) => {
+    const [question] = assessment.questions || [];
+    const answeredItem = (survey || []).find((item) => String(item.questionId) === String(question?.questionId));
+    const answer = answeredItem?.response?.[0];
+    if (!question || !question.choices.includes(answer)) {
+        throw httpError(400, "The consent form was not answered");
+    }
+    return answer === question.choices[0];
+};
+
+/**
+ * Applies the research tracking rules to a response about to be saved, and returns the `recordId` it
+ * must be saved with (undefined = saved anonymously).
+ *
+ * - Monitoring without research: unchanged, the `recordId` of the link is kept (legacy behavior).
+ * - Research monitoring: a response keeps its `recordId` only if the participant is tracked.
+ *   The consent form is the exception: it can be answered once per participant, and its answer decides
+ *   whether the participant is tracked from now on ("yes") or not ("no", saved without `recordId`).
+ *
+ * @throws 400 if a consent form has no valid answer, 409 if the consent was already completed
+ */
+const resolveRecordIdToStore = async ({ assessmentId, recordId, survey }) => {
+    const assessment = await Assessment.findById(assessmentId);
+    if (!assessment) {
+        return recordId;
+    }
+    const monitoring = await Monitoring.findById(assessment.monitoringId).select("researchEnabled +participants");
+    if (!monitoring || !monitoring.researchEnabled) {
+        return recordId;
+    }
+
+    const participant = recordId && monitoring.participants.find((p) => p.recordId === recordId);
+    if (!participant) {
+        return undefined;
+    }
+
+    if (assessment.researchRole !== ResearchRole.CONSENT) {
+        return participant.tracked ? recordId : undefined;
+    }
+
+    const consentGiven = isConsentGiven(assessment, survey);
+    // atomic: of two simultaneous submissions only one can flip `consentProcessed`
+    const updated = await Monitoring.findOneAndUpdate(
+        { _id: monitoring._id, participants: { $elemMatch: { recordId, consentProcessed: false } } },
+        {
+            $set: {
+                "participants.$.consentProcessed": true,
+                "participants.$.consentProcessedAt": new Date(),
+                "participants.$.tracked": consentGiven,
+            },
+        }
+    );
+    if (!updated) {
+        throw httpError(409, "The consent form was already completed");
+    }
+    return consentGiven ? recordId : undefined;
+};
+
+/**
+ * What the survey page needs to know about research before showing an assessment:
+ * - `researchEnabled`: the assessment belongs to a research monitoring (the display name step is skipped).
+ * - `alreadyCompleted`: it is a consent form and this participant already answered it (they are blocked).
+ */
+const getResearchStatus = async ({ assessmentId, recordId }) => {
+    const notResearch = { researchEnabled: false, alreadyCompleted: false };
+    if (!mongoose.isValidObjectId(assessmentId)) {
+        return notResearch;
+    }
+    const assessment = await Assessment.findById(assessmentId).select("monitoringId researchRole");
+    const monitoring = assessment && await Monitoring.findById(assessment.monitoringId).select("researchEnabled");
+    if (!monitoring?.researchEnabled) {
+        return notResearch;
+    }
+
+    const isConsentForm = assessment.researchRole === ResearchRole.CONSENT;
+    const alreadyCompleted = isConsentForm && Boolean(recordId) && Boolean(await Monitoring.exists({
+        _id: monitoring._id,
+        participants: { $elemMatch: { recordId, consentProcessed: true } },
+    }));
+    return { researchEnabled: true, alreadyCompleted };
+};
+
+module.exports = { deleteAnswersFromMonitoring, deleteAnswersFromAssessment, deleteAnswersFromUserId, getAnswersFromAssessmentId, getPseudoByAssessmentIds, getLastResponseByUserId, isConsentGiven, resolveRecordIdToStore, getResearchStatus };

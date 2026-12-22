@@ -2,6 +2,7 @@ const router = require("express").Router();
 const { fetchSurveyData } = require('../services/assessmentService.js');
 
 const Response = require('../models/responseModel');
+const { resolveRecordIdToStore, getResearchStatus } = require('../services/responseService');
 
 require("dotenv").config();
 
@@ -20,30 +21,48 @@ router.get("/survey", async (req, res) => {
   res.json(result.data);
 });
 
+// Research info the survey page needs before showing an assessment (see getResearchStatus).
+// `recordId` is optional: the participant's record id from their personal link.
+router.get("/survey/research-status", async (req, res) => {
+  try {
+    const { assessmentId, recordId } = req.query;
+    res.json(await getResearchStatus({ assessmentId, recordId }));
+  } catch (error) {
+    console.error("Error getting the research status:", error);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 // submit a new response
 router.post("/response", async (req, res) => {
   // Get the response data from the request body
   const { userId, email, monitoringId, assessmentId, assessmentType, survey, sandbox, displayName, recordId } = req.body;
 
-  // Create a new response using the chosen model
-  const response = new Response({
-    userId,
-    email,
-    monitoringId,
-    assessmentId,
-    assessmentType,
-    survey,
-    displayName,
-    recordId,
-  });
-
   try {
+    // Research monitorings: the record id is only kept for tracked participants (see responseService)
+    const recordIdToStore = await resolveRecordIdToStore({ assessmentId, recordId, survey });
+
+    // Create a new response using the chosen model
+    const response = new Response({
+      userId,
+      email,
+      monitoringId,
+      assessmentId,
+      assessmentType,
+      survey,
+      displayName,
+      recordId: recordIdToStore,
+    });
+
     // Save the new response to the database
     const savedResponse = await response.save();
 
     // Send the newly created response's ID back to the client
     res.json({ id: savedResponse._id, success: true });
   } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({ error: err.message });
+    }
     console.error("Error saving response:", err);
     res.status(500).send("Error saving response");
   }

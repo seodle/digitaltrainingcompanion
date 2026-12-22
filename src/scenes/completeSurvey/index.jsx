@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Formik, Form } from 'formik';
-import { Box, Button, Typography, TextField, Tooltip } from '@mui/material';
+import { Box, Button, CircularProgress, Typography, TextField, Tooltip } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 import axios from 'axios';
 import SurveyQuestion from '../../components/SurveyQuestion';
@@ -60,6 +60,8 @@ const CompleteSurvey = () => {
     // states for the displayName
     const [displayName, setDisplayName] = useState('');
     const [nameSubmitted, setNameSubmitted] = useState(false);
+    // research monitoring: { assessmentId, researchEnabled, alreadyCompleted } of an assessment, null until known
+    const [researchStatus, setResearchStatus] = useState(null);
     // states for the assessments
     const [assessmentType, setAssessmentType] = useState(""); 
     const [assessmentName, setAssessmentName] = useState("");
@@ -133,6 +135,27 @@ const CompleteSurvey = () => {
         }
     }, [assessmentIds, currentAssessmentIndex, monitoring]);
     
+    // Research monitoring: no display name step (the answers are linked by the record id of the link, if any),
+    // and a consent form that was already answered can't be answered again.
+    useEffect(() => {
+        const currentAssessmentId = assessmentIds[currentAssessmentIndex];
+        axios.get(`${BACKEND_URL}/survey/research-status`, {
+            params: { assessmentId: currentAssessmentId, recordId },
+        })
+            .then(({ data }) => {
+                setResearchStatus({ assessmentId: currentAssessmentId, ...data });
+                if (data.researchEnabled) {
+                    setDisplayName('anonymous');
+                    setNameSubmitted(true);
+                }
+            })
+            .catch((error) => {
+                // not blocking: the survey then behaves as before
+                console.error('Error getting the research status:', error);
+                setResearchStatus({ assessmentId: currentAssessmentId, researchEnabled: false, alreadyCompleted: false });
+            });
+    }, [currentAssessmentIndex]);
+
     // Additional useEffect to ensure data is fetched when the name is submitted
     useEffect(() => {
         if (nameSubmitted) {
@@ -313,6 +336,10 @@ const CompleteSurvey = () => {
             }
         } catch (error) {
             console.error('Error submitting survey data:', error);
+            if (error.response?.status === 409) {
+                // the consent form was answered in the meantime
+                setResearchStatus({ assessmentId: currentAssessmentId, researchEnabled: true, alreadyCompleted: true });
+            }
         }
 
         setSubmitting(false);
@@ -512,6 +539,10 @@ const CompleteSurvey = () => {
     }
   };
 
+  // a consent form that was already answered by this participant
+  const isAlreadyCompleted = researchStatus?.assessmentId === assessmentIds[currentAssessmentIndex]
+    && researchStatus.alreadyCompleted;
+
    return (
         <Box
           sx={{
@@ -587,6 +618,10 @@ const CompleteSurvey = () => {
                         {getMessage('complete_survey_generate_linking_code')}
                     </Button>
                 </Box>
+            ) : researchStatus === null ? (
+                <Box display="flex" justifyContent="center" mt="80px">
+                    <CircularProgress />
+                </Box>
             ) : !nameSubmitted ? (
                  <Box m="20px" display="flex" alignItems="center" justifyContent="center" flexDirection="column" sx={{ width: '100%', maxWidth: '400px', mx: 'auto' }}>
                     <Typography variant="h3" mt="50px" mb="20px">{getMessage("label_enter_displayname")}</Typography>
@@ -641,11 +676,15 @@ const CompleteSurvey = () => {
                         <Typography variant="h3" align="justify" style={{ margin: '10px' }}>
                             {getMessage('label_survey_not_yet_available')}
                         </Typography>
+                    ) : isAlreadyCompleted ? (
+                        <Typography variant="h3" align="justify" style={{ margin: '10px' }}>
+                            {getMessage('label_survey_already_completed')}
+                        </Typography>
                     ) : null}
                 </Box>
             </Box>
 
-            {assessmentStatus !== "Close" && assessmentStatus !== "Draft" && (
+            {assessmentStatus !== "Close" && assessmentStatus !== "Draft" && !isAlreadyCompleted && (
                 <Box display="flex" alignItems="center" justifyContent="center">
                     <Box sx={{ boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)', borderRadius: '15px', padding: '20px', backgroundColor: '#fff', width: { xs: '90vw', md: '50vw' }, }}>
                         <Formik key={currentAssessmentIndex} initialValues={initialValues} onSubmit={handleSubmit}>

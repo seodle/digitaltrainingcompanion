@@ -126,6 +126,7 @@ router.delete("/assessment/:assessmentId", requireAssessmentOwnerOrTrainerOnMoni
     return res.json({ message: result.message });
   } catch (error) {
     console.error("Error deleting responses from assessment:", error);
+    if (error.status) return res.status(error.status).json({ error: error.message });
     return res.status(500).json({ error: "An error occurred while deleting the responses from the assessment" });
   }
 });

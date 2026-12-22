@@ -1,8 +1,9 @@
 const Assessment = require('../models/assessmentModel');
 const Monitoring = require('../models/monitoringModel');
 const mongoose = require('mongoose');
-const { ASSESSMENT_TYPES_BY_USER_TYPE, LEARNING_ASSESSMENT_TYPES } = Assessment;
+const { ASSESSMENT_TYPES_BY_USER_TYPE, LEARNING_ASSESSMENT_TYPES, STUDENT_ASSESSMENT_TYPES, RESEARCH_ASSESSMENT_TYPE } = Assessment;
 const { UserType } = require('../models/userModel');
+const { pickFields } = require('../utils/commonUtils');
 
 /** Whether a user with the given role may create/access assessments of the given type */
 const isAssessmentTypeAllowed = (type, userStatus) =>
@@ -273,7 +274,7 @@ const copyAssessmentsByMonitoringId = async (monitoringId, newMonitoringId, requ
         // Build filter: if requester is a Teacher, restrict to the assessment types Teachers have access to
         const filter = { monitoringId: monitoringId };
         if (String(userStatus) === UserType.TEACHER) {
-            filter.type = { $in: ASSESSMENT_TYPES_BY_USER_TYPE[UserType.TEACHER] };
+            filter.type = { $in: STUDENT_ASSESSMENT_TYPES }; // the types of the teachers, plus the research forms
         }
 
         // Retrieve all assessments associated with the original monitoringId (optionally filtered)
@@ -290,6 +291,10 @@ const copyAssessmentsByMonitoringId = async (monitoringId, newMonitoringId, requ
                 lastModificationDate: new Date(), // Set a new last modification date
                 scheduledSendAt: null,
                 scheduledSendStatus: null,
+                sentParticipantIds: [],
+                scheduledSendAttempts: 0,
+                // the research forms are always Open in a copy, even if they were closed in the original
+                ...(assessment.type === RESEARCH_ASSESSMENT_TYPE && { status: 'Open' }),
             });
 
             return copiedAssessment.save(); // Save each copied assessment
@@ -297,6 +302,11 @@ const copyAssessmentsByMonitoringId = async (monitoringId, newMonitoringId, requ
 
         // Resolve all promises to save all copied assessments
         const copiedAssessments = await Promise.all(copiedAssessmentsPromises);
+
+        // A monitoring that got research forms is a research monitoring (it gets its own participants)
+        if (copiedAssessments.some((assessment) => assessment.type === RESEARCH_ASSESSMENT_TYPE)) {
+            await Monitoring.updateOne({ _id: newMonitoringId }, { $set: { researchEnabled: true } });
+        }
 
         return copiedAssessments; // Return the array of new assessment documents
     } catch (error) {
@@ -306,43 +316,51 @@ const copyAssessmentsByMonitoringId = async (monitoringId, newMonitoringId, requ
 };
 
 
+const EDITABLE_ASSESSMENT_FIELDS = ["name", "day", "status", "lastModificationDate"];
+const RESEARCH_EDITABLE_ASSESSMENT_FIELDS = ["status"];
+
 /**
  * Updates am assessment document in the database.
- * 
+ *
  * @param {string} assessmentId - The unique identifier of the assessment to update.
- * @param {Object} updatedAssessmentData - An object containing the updated fields of the assessment.
+ * @param {Object} updatedAssessmentData - The new values; only the fields in EDITABLE_ASSESSMENT_FIELDS are used.
  * @returns {Promise<Object>} The updated assessment document.
  * @throws {Error} If no assessment is found with the given ID or if there's a database error.
  */
 const updateAssessment = async (assessmentId, updatedAssessmentData) => {
     try {
-        // Remove the non-ObjectId id from updatedAssessmentData if it exists
-        delete updatedAssessmentData.id;
-        delete updatedAssessmentData.scheduledSendAt;
-        delete updatedAssessmentData.scheduledSendStatus;
-
         const existingAssessment = await Assessment.findById(assessmentId);
         if (!existingAssessment) {
             throw new Error('No assessment found with the given ID');
         }
 
+        // The frontend sends back the whole assessment: only the editable fields are used, everything else
+        // (owner, type, schedule and send state, research role...) is ignored.
+        // A research assessment is read-only: only its status can change (Open → Close).
+        const editableData = pickFields(
+            updatedAssessmentData,
+            existingAssessment.type === RESEARCH_ASSESSMENT_TYPE
+                ? RESEARCH_EDITABLE_ASSESSMENT_FIELDS
+                : EDITABLE_ASSESSMENT_FIELDS
+        );
+
         // Enforce one-way status transitions: Draft → Open → Close
-        if (updatedAssessmentData.status !== undefined
-            && updatedAssessmentData.status !== existingAssessment.status) {
+        if (editableData.status !== undefined
+            && editableData.status !== existingAssessment.status) {
             const allowedNext = ALLOWED_STATUS_TRANSITIONS[existingAssessment.status] || [];
-            if (!allowedNext.includes(updatedAssessmentData.status)) {
+            if (!allowedNext.includes(editableData.status)) {
                 const error = new Error(
-                    `Invalid status transition from ${existingAssessment.status} to ${updatedAssessmentData.status}`
+                    `Invalid status transition from ${existingAssessment.status} to ${editableData.status}`
                 );
                 error.statusCode = 400;
                 throw error;
             }
         }
 
-        // Finds an assessment document by its ID and updates it with the provided data
+        // Finds an assessment document by its ID and updates it with the editable data
         const updatedAssessment = await Assessment.findByIdAndUpdate(
             assessmentId,
-            updatedAssessmentData,
+            editableData,
             { new: true } // Return the modified document rather than the original
         );
 
@@ -364,6 +382,14 @@ const updateAssessment = async (assessmentId, updatedAssessmentData) => {
  * @returns {Promise<Object>} A promise that resolves to an object containing a message indicating the deletion success or an error message.
  */
 const deleteAssessment = async (assessmentId) => {
+    // The research assessments (consent, pre, post) stay as long as their monitoring exists
+    const assessmentToDelete = await Assessment.findById(assessmentId).select('type');
+    if (assessmentToDelete?.type === RESEARCH_ASSESSMENT_TYPE) {
+        const error = new Error('Research assessments cannot be deleted');
+        error.statusCode = 403;
+        throw error;
+    }
+
     try {
         // Find the monitoring by ID and remove it
         const deletedAssessment = await Assessment.findByIdAndRemove(assessmentId);

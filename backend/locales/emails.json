@@ -1,0 +1,429 @@
+{
+    "invitation": {
+        "en": "Invitation",
+        "fr": "Invitation",
+        "de": "Einladung",
+        "it": "Invito",
+        "es": "Invitación"
+    },
+    "invite_title": {
+        "en": "You are invited to complete a questionnaire",
+        "fr": "Vous êtes invité à remplir un questionnaire",
+        "de": "Sie sind eingeladen, einen Fragebogen auszufüllen",
+        "it": "Sei invitato a compilare un questionario",
+        "es": "Estás invitado a completar un cuestionario"
+    },
+    "invite_body": {
+        "en": "Please take a few minutes to complete the questionnaire below for",
+        "fr": "Merci de prendre quelques minutes pour remplir le questionnaire ci-dessous pour",
+        "de": "Bitte nehmen Sie sich ein paar Minuten Zeit, um den folgenden Fragebogen auszufüllen für",
+        "it": "Ti chiediamo di dedicare qualche minuto per compilare il questionario qui sotto per",
+        "es": "Dedica unos minutos a completar el cuestionario siguiente para"
+    },
+    "open_questionnaire": {
+        "en": "Open the questionnaire",
+        "fr": "Ouvrir le questionnaire",
+        "de": "Fragebogen öffnen",
+        "it": "Apri il questionario",
+        "es": "Abrir el cuestionario"
+    },
+    "copy_link": {
+        "en": "If the button does not work, copy this link into your browser:",
+        "fr": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+        "de": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
+        "it": "Se il pulsante non funziona, copia questo link nel browser:",
+        "es": "Si el botón no funciona, copia este enlace en tu navegador:"
+    },
+    "invite_subject": {
+        "en": "Questionnaire for {{name}}",
+        "fr": "Questionnaire pour {{name}}",
+        "de": "Fragebogen für {{name}}",
+        "it": "Questionario per {{name}}",
+        "es": "Cuestionario para {{name}}"
+    },
+    "invite_text": {
+        "en": "You are invited to complete a questionnaire for {{name}}: {{url}}",
+        "fr": "Vous êtes invité à remplir un questionnaire pour {{name}} : {{url}}",
+        "de": "Sie sind eingeladen, einen Fragebogen auszufüllen für {{name}}: {{url}}",
+        "it": "Sei invitato a compilare un questionario per {{name}}: {{url}}",
+        "es": "Estás invitado a completar un cuestionario para {{name}}: {{url}}"
+    },
+    "page": {
+        "en": "Page {{n}}",
+        "fr": "Page {{n}}",
+        "de": "Seite {{n}}",
+        "it": "Pagina {{n}}",
+        "es": "Página {{n}}"
+    },
+    "sent": {
+        "en": "Sent",
+        "fr": "Envoyé",
+        "de": "Gesendet",
+        "it": "Inviato",
+        "es": "Enviado"
+    },
+    "sent_title": {
+        "en": "The questionnaire has been sent",
+        "fr": "Le questionnaire a été envoyé",
+        "de": "Der Fragebogen wurde gesendet",
+        "it": "Il questionario è stato inviato",
+        "es": "El cuestionario se ha enviado"
+    },
+    "sent_body": {
+        "en": "The scheduled questionnaire for",
+        "fr": "Le questionnaire programmé pour",
+        "de": "Der geplante Fragebogen für",
+        "it": "Il questionario programmato per",
+        "es": "El cuestionario programado para"
+    },
+    "sent_body_end": {
+        "en": "was sent successfully.",
+        "fr": "a bien été envoyé.",
+        "de": "wurde erfolgreich gesendet.",
+        "it": "è stato inviato correttamente.",
+        "es": "se ha enviado correctamente."
+    },
+    "pages": {
+        "en": "Pages",
+        "fr": "Pages",
+        "de": "Seiten",
+        "it": "Pagine",
+        "es": "Páginas"
+    },
+    "recipients": {
+        "en": "Recipients ({{n}})",
+        "fr": "Destinataires ({{n}})",
+        "de": "Empfänger ({{n}})",
+        "it": "Destinatari ({{n}})",
+        "es": "Destinatarios ({{n}})"
+    },
+    "sent_subject": {
+        "en": "Questionnaire sent for {{name}}",
+        "fr": "Questionnaire envoyé pour {{name}}",
+        "de": "Fragebogen gesendet für {{name}}",
+        "it": "Questionario inviato per {{name}}",
+        "es": "Cuestionario enviado para {{name}}"
+    },
+    "sent_text": {
+        "en": "The questionnaire for {{name}} was sent to {{n}} participants.",
+        "fr": "Le questionnaire pour {{name}} a été envoyé à {{n}} participants.",
+        "de": "Der Fragebogen für {{name}} wurde an {{n}} Teilnehmende gesendet.",
+        "it": "Il questionario per {{name}} è stato inviato a {{n}} partecipanti.",
+        "es": "El cuestionario para {{name}} se ha enviado a {{n}} participantes."
+    },
+    "questionnaire": {
+        "en": "Questionnaire",
+        "fr": "Questionnaire",
+        "de": "Fragebogen",
+        "it": "Questionario",
+        "es": "Cuestionario"
+    },
+    "default_purpose": {
+        "en": "This page is part of the questionnaire.",
+        "fr": "Cette page fait partie du questionnaire.",
+        "de": "Diese Seite ist Teil des Fragebogens.",
+        "it": "Questa pagina fa parte del questionario.",
+        "es": "Esta página forma parte del cuestionario."
+    },
+    "logbook": {
+        "en": "Logbook",
+        "fr": "Journal de bord",
+        "de": "Logbuch",
+        "it": "Diario di bordo",
+        "es": "Cuaderno de bitácora"
+    },
+    "help_title": {
+        "en": "A teacher asked for your help",
+        "fr": "Un enseignant a demandé votre aide",
+        "de": "Eine Lehrperson hat um Ihre Hilfe gebeten",
+        "it": "Un insegnante ha chiesto il tuo aiuto",
+        "es": "Un docente ha pedido tu ayuda"
+    },
+    "help_body": {
+        "en": "requested help on a logbook message for",
+        "fr": "a demandé de l'aide sur un message du journal de bord pour",
+        "de": "hat in einer Logbuch-Nachricht um Hilfe gebeten für",
+        "it": "ha chiesto aiuto su un messaggio del diario di bordo per",
+        "es": "ha pedido ayuda en un mensaje del cuaderno para"
+    },
+    "open_logbook": {
+        "en": "Open the logbook",
+        "fr": "Ouvrir le journal de bord",
+        "de": "Logbuch öffnen",
+        "it": "Apri il diario di bordo",
+        "es": "Abrir el cuaderno"
+    },
+    "help_subject": {
+        "en": "Help requested in the logbook for {{name}}",
+        "fr": "Aide demandée dans le journal de bord pour {{name}}",
+        "de": "Hilfe angefragt im Logbuch für {{name}}",
+        "it": "Aiuto richiesto nel diario di bordo per {{name}}",
+        "es": "Ayuda solicitada en el cuaderno para {{name}}"
+    },
+    "help_text": {
+        "en": "{{teacher}} requested help on a logbook message for {{name}}: {{url}}",
+        "fr": "{{teacher}} a demandé de l'aide sur un message du journal de bord pour {{name}} : {{url}}",
+        "de": "{{teacher}} hat in einer Logbuch-Nachricht um Hilfe gebeten für {{name}}: {{url}}",
+        "it": "{{teacher}} ha chiesto aiuto su un messaggio del diario di bordo per {{name}}: {{url}}",
+        "es": "{{teacher}} ha pedido ayuda en un mensaje del cuaderno para {{name}}: {{url}}"
+    },
+    "a_teacher": {
+        "en": "A teacher",
+        "fr": "Un enseignant",
+        "de": "Eine Lehrperson",
+        "it": "Un insegnante",
+        "es": "Un docente"
+    },
+    "a_trainer": {
+        "en": "A trainer",
+        "fr": "Un formateur",
+        "de": "Eine ausbildende Person",
+        "it": "Un formatore",
+        "es": "Un formador"
+    },
+    "contact_title": {
+        "en": "A trainer contacted you",
+        "fr": "Un formateur vous a contacté",
+        "de": "Eine ausbildende Person hat Sie kontaktiert",
+        "it": "Un formatore ti ha contattato",
+        "es": "Un formador te ha contactado"
+    },
+    "contact_body": {
+        "en": "sent you a message in the logbook for",
+        "fr": "vous a envoyé un message dans le journal de bord pour",
+        "de": "hat Ihnen eine Nachricht im Logbuch gesendet für",
+        "it": "ti ha inviato un messaggio nel diario di bordo per",
+        "es": "te ha enviado un mensaje en el cuaderno para"
+    },
+    "contact_subject": {
+        "en": "A trainer contacted you in the logbook for {{name}}",
+        "fr": "Un formateur vous a contacté dans le journal de bord pour {{name}}",
+        "de": "Kontakt im Logbuch für {{name}}",
+        "it": "Un formatore ti ha contattato nel diario di bordo per {{name}}",
+        "es": "Un formador te ha contactado en el cuaderno de {{name}}"
+    },
+    "contact_text": {
+        "en": "{{trainer}} contacted you in the logbook for {{name}}: {{url}}",
+        "fr": "{{trainer}} vous a contacté dans le journal de bord pour {{name}} : {{url}}",
+        "de": "{{trainer}} hat Sie im Logbuch für {{name}} kontaktiert: {{url}}",
+        "it": "{{trainer}} ti ha contattato nel diario di bordo per {{name}}: {{url}}",
+        "es": "{{trainer}} te ha contactado en el cuaderno de {{name}}: {{url}}"
+    },
+    "reminder_title": {
+        "en": "A message is waiting for you",
+        "fr": "Un message vous attend",
+        "de": "Eine Nachricht wartet auf Sie",
+        "it": "Un messaggio ti sta aspettando",
+        "es": "Tienes un mensaje pendiente"
+    },
+    "reminder_body_start": {
+        "en": "sent you a message more than 3 days ago in the discussion for",
+        "fr": "vous a envoyé un message il y a plus de 3 jours dans la discussion pour",
+        "de": "hat Ihnen vor mehr als 3 Tagen eine Nachricht in der Diskussion gesendet für",
+        "it": "ti ha inviato un messaggio più di 3 giorni fa nella discussione per",
+        "es": "te envió un mensaje hace más de 3 días en la discusión de"
+    },
+    "open_discussion": {
+        "en": "Open the discussion",
+        "fr": "Ouvrir la discussion",
+        "de": "Diskussion öffnen",
+        "it": "Apri la discussione",
+        "es": "Abrir la discusión"
+    },
+    "reminder_subject": {
+        "en": "A message is waiting for you in the logbook for {{name}}",
+        "fr": "Un message vous attend dans le journal de bord pour {{name}}",
+        "de": "Eine Nachricht wartet im Logbuch für {{name}}",
+        "it": "Un messaggio ti aspetta nel diario di bordo per {{name}}",
+        "es": "Tienes un mensaje pendiente en el cuaderno de {{name}}"
+    },
+    "reminder_text": {
+        "en": "{{sender}} sent you a message more than 3 days ago in the logbook for {{name}}: {{url}}",
+        "fr": "{{sender}} vous a envoyé un message il y a plus de 3 jours dans le journal de bord pour {{name}} : {{url}}",
+        "de": "{{sender}} hat Ihnen vor mehr als 3 Tagen eine Nachricht im Logbuch gesendet für {{name}}: {{url}}",
+        "it": "{{sender}} ti ha inviato un messaggio più di 3 giorni fa nel diario di bordo per {{name}}: {{url}}",
+        "es": "{{sender}} te envió un mensaje hace más de 3 días en el cuaderno de {{name}}: {{url}}"
+    },
+    "someone": {
+        "en": "Someone",
+        "fr": "Quelqu'un",
+        "de": "Jemand",
+        "it": "Qualcuno",
+        "es": "Alguien"
+    },
+    "verify_subject": {
+        "en": "Please verify your email",
+        "fr": "Veuillez vérifier votre adresse e-mail",
+        "de": "Bitte bestätigen Sie Ihre E-Mail-Adresse",
+        "it": "Verifica il tuo indirizzo e-mail",
+        "es": "Verifica tu correo electrónico"
+    },
+    "verify_html": {
+        "en": "<p>Hello,</p><p>Please click the link below to verify your email:</p><p><a href=\"{{url}}\" target=\"_blank\">Verify your email</a></p><p>If you did not request this, please ignore this email.</p>",
+        "fr": "<p>Bonjour,</p><p>Veuillez cliquer sur le lien ci-dessous pour vérifier votre adresse e-mail :</p><p><a href=\"{{url}}\" target=\"_blank\">Vérifier mon e-mail</a></p><p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>",
+        "de": "<p>Guten Tag,</p><p>Bitte klicken Sie auf den folgenden Link, um Ihre E-Mail-Adresse zu bestätigen:</p><p><a href=\"{{url}}\" target=\"_blank\">E-Mail bestätigen</a></p><p>Wenn Sie diese Anfrage nicht gestellt haben, ignorieren Sie diese E-Mail.</p>",
+        "it": "<p>Ciao,</p><p>Clicca sul link qui sotto per verificare il tuo indirizzo e-mail:</p><p><a href=\"{{url}}\" target=\"_blank\">Verifica e-mail</a></p><p>Se non hai richiesto tu questa operazione, ignora questa e-mail.</p>",
+        "es": "<p>Hola,</p><p>Haz clic en el enlace siguiente para verificar tu correo electrónico:</p><p><a href=\"{{url}}\" target=\"_blank\">Verificar correo</a></p><p>Si no has solicitado esto, ignora este correo.</p>"
+    },
+    "reset_subject": {
+        "en": "Forgot password — reset instructions",
+        "fr": "Mot de passe oublié — instructions de réinitialisation",
+        "de": "Passwort vergessen — Anleitung zum Zurücksetzen",
+        "it": "Password dimenticata — istruzioni per il reset",
+        "es": "Contraseña olvidada — instrucciones de restablecimiento"
+    },
+    "reset_text": {
+        "en": "To reset your password, please click the following link: {{url}}",
+        "fr": "Pour réinitialiser votre mot de passe, cliquez sur le lien suivant : {{url}}",
+        "de": "Um Ihr Passwort zurückzusetzen, klicken Sie auf den folgenden Link: {{url}}",
+        "it": "Per reimpostare la password, clicca sul seguente link: {{url}}",
+        "es": "Para restablecer tu contraseña, haz clic en el siguiente enlace: {{url}}"
+    },
+    "reset_html": {
+        "en": "<p>To reset your password, please click the link below:</p><a href=\"{{url}}\">Reset password</a>",
+        "fr": "<p>Pour réinitialiser votre mot de passe, cliquez sur le lien ci-dessous :</p><a href=\"{{url}}\">Réinitialiser le mot de passe</a>",
+        "de": "<p>Um Ihr Passwort zurückzusetzen, klicken Sie auf den folgenden Link:</p><a href=\"{{url}}\">Passwort zurücksetzen</a>",
+        "it": "<p>Per reimpostare la password, clicca sul link qui sotto:</p><a href=\"{{url}}\">Reimposta la password</a>",
+        "es": "<p>Para restablecer tu contraseña, haz clic en el enlace siguiente:</p><a href=\"{{url}}\">Restablecer contraseña</a>"
+    },
+    "purpose_Trainee characteristics": {
+        "en": "Collects background information about the trainees taking part in this training.",
+        "fr": "Recueille des informations de contexte sur les participants à cette formation.",
+        "de": "Erfasst Hintergrundinformationen zu den Teilnehmenden dieser Schulung.",
+        "it": "Raccoglie informazioni di contesto sui partecipanti a questa formazione.",
+        "es": "Recoge información de contexto sobre los participantes de esta formación."
+    },
+    "purpose_Training characteristics": {
+        "en": "Describes the training context, organisation, and setup.",
+        "fr": "Décrit le contexte, l'organisation et le dispositif de la formation.",
+        "de": "Beschreibt Kontext, Organisation und Aufbau der Schulung.",
+        "it": "Descrive il contesto, l'organizzazione e l'impianto della formazione.",
+        "es": "Describe el contexto, la organización y el diseño de la formación."
+    },
+    "purpose_Immediate reactions": {
+        "en": "Captures first reactions and satisfaction right after the training.",
+        "fr": "Recueille les premières réactions et la satisfaction juste après la formation.",
+        "de": "Erfasst erste Reaktionen und Zufriedenheit direkt nach der Schulung.",
+        "it": "Raccoglie le prime reazioni e la soddisfazione subito dopo la formazione.",
+        "es": "Recoge las primeras reacciones y la satisfacción justo después de la formación."
+    },
+    "purpose_Sustainability conditions": {
+        "en": "Looks at the conditions that support lasting use of what was learned.",
+        "fr": "Examine les conditions qui favorisent un usage durable de ce qui a été appris.",
+        "de": "Betrachtet die Bedingungen für eine nachhaltige Anwendung des Gelernten.",
+        "it": "Esamina le condizioni che favoriscono un uso duraturo di quanto appreso.",
+        "es": "Examina las condiciones que favorecen un uso duradero de lo aprendido."
+    },
+    "purpose_Student characteristics": {
+        "en": "Collects background information about the students.",
+        "fr": "Recueille des informations de contexte sur les élèves.",
+        "de": "Erfasst Hintergrundinformationen zu den Schülerinnen und Schülern.",
+        "it": "Raccoglie informazioni di contesto sugli studenti.",
+        "es": "Recoge información de contexto sobre el alumnado."
+    },
+    "purpose_Organizational conditions": {
+        "en": "Looks at organisational factors that influence the training.",
+        "fr": "Examine les facteurs organisationnels qui influencent la formation.",
+        "de": "Betrachtet organisatorische Faktoren, die die Schulung beeinflussen.",
+        "it": "Esamina i fattori organizzativi che influenzano la formazione.",
+        "es": "Examina los factores organizativos que influyen en la formación."
+    },
+    "purpose_Learning": {
+        "en": "Assesses knowledge, skills, and attitudes acquired during the training.",
+        "fr": "Évalue les connaissances, compétences et attitudes acquises pendant la formation.",
+        "de": "Erfasst Wissen, Fähigkeiten und Haltungen, die während der Schulung erworben wurden.",
+        "it": "Valuta conoscenze, competenze e atteggiamenti acquisiti durante la formazione.",
+        "es": "Evalúa los conocimientos, competencias y actitudes adquiridos durante la formación."
+    },
+    "purpose_Behavioral changes": {
+        "en": "Looks at how practices change after the training.",
+        "fr": "Examine comment les pratiques changent après la formation.",
+        "de": "Betrachtet, wie sich Praktiken nach der Schulung verändern.",
+        "it": "Esamina come cambiano le pratiche dopo la formazione.",
+        "es": "Examina cómo cambian las prácticas después de la formación."
+    },
+    "purpose_Student learning outcomes": {
+        "en": "Assesses student learning outcomes related to this training.",
+        "fr": "Évalue les apprentissages des élèves liés à cette formation.",
+        "de": "Erfasst die Lernergebnisse der Schülerinnen und Schüler zu dieser Schulung.",
+        "it": "Valuta i risultati di apprendimento degli studenti legati a questa formazione.",
+        "es": "Evalúa los resultados de aprendizaje del alumnado relacionados con esta formación."
+    },
+    "label_assessment_type_trainee_characteristics": {
+        "en": "Trainee characteristics",
+        "fr": "Caractéristiques des participants",
+        "de": "Merkmale der Auszubildenden",
+        "it": "Caratteristiche dell'apprendista",
+        "es": "Características de las/los participantes"
+    },
+    "label_assessment_type_training_characteristics": {
+        "en": "Training characteristics",
+        "fr": "Caractéristiques de la formation",
+        "de": "Merkmale der Ausbildung",
+        "it": "Caratteristiche della formazione",
+        "es": "Características de la formación"
+    },
+    "label_assessment_type_immediate_reactions": {
+        "en": "Immediate reactions",
+        "fr": "Réactions immédiates",
+        "de": "Unmittelbare Reaktionen",
+        "it": "Reazioni immediate",
+        "es": "Reacciones inmediatas"
+    },
+    "label_assessment_type_sustainability_conditions": {
+        "en": "Sustainability conditions",
+        "fr": "Conditions de durabilité",
+        "de": "Bedingungen für die Nachhaltigkeit",
+        "it": "Condizioni di sostenibilità",
+        "es": "Condiciones de sostenibilidad"
+    },
+    "label_assessment_type_student_characteristics": {
+        "en": "Student characteristics",
+        "fr": "Caractéristiques des élèves",
+        "de": "Studentische Merkmale",
+        "it": "Caratteristiche dello studente",
+        "es": "Características de las/los estudiantes"
+    },
+    "label_assessment_type_organizational_conditions": {
+        "en": "Organizational conditions",
+        "fr": "Conditions organisationnelles",
+        "de": "Organisatorische Bedingungen",
+        "it": "Condizioni organizzative",
+        "es": "Condiciones organizativas"
+    },
+    "label_assessment_type_learning": {
+        "en": "Learning",
+        "fr": "Apprentissage",
+        "de": "Lernen",
+        "it": "Apprendimento",
+        "es": "Aprendizaje"
+    },
+    "label_assessment_type_behavioral_changes": {
+        "en": "Behavioral changes",
+        "fr": "Changements de comportement",
+        "de": "Verhaltensänderungen",
+        "it": "Cambiamenti di comportamento",
+        "es": "Cambios de comportamiento"
+    },
+    "label_assessment_type_student_learning_outcomes": {
+        "en": "Student learning outcomes",
+        "fr": "Apprentissage des élèves",
+        "de": "Studentisches Lernzuwachs",
+        "it": "Risultati di apprendimento degli studenti",
+        "es": "Aprendizaje de las/los estudiantes"
+    },
+    "label_assessment_type_research": {
+        "en": "Research",
+        "fr": "Recherche",
+        "de": "Forschung",
+        "it": "Ricerca",
+        "es": "Investigación"
+    },
+    "purpose_Research": {
+        "en": "Questions for the research study linked to this course.",
+        "fr": "Questions pour l'étude de recherche liée à ce cours.",
+        "de": "Fragen für die mit diesem Kurs verbundene Forschungsstudie.",
+        "it": "Domande per lo studio di ricerca collegato a questo corso.",
+        "es": "Preguntas para el estudio de investigación vinculado a este curso."
+    }
+}

@@ -2,8 +2,9 @@ const Log = require("../models/logModel");
 const Monitoring = require("../models/monitoringModel");
 const User = require("../models/userModel");
 const { UserType } = User;
-const { sendMail, FRONTEND_URL, t } = require("./emailService");
-const { buildHelpRequestHtml, buildTrainerContactHtml } = require("../utils/emailTemplates");
+const { sendMail, FRONTEND_URL, translate } = require("../utils/emailUtils");
+const { buildHelpRequestHtml, buildTrainerContactHtml } = require("../utils/emailUtils");
+const { httpError } = require("../utils/commonUtils");
 
 const VISIBILITY = ["private", "trainer", "selected", "followers"];
 const AUTHOR_POPULATE = { path: "userId", select: "firstName lastName" };
@@ -11,12 +12,6 @@ const CHAT_POPULATE = { path: "chat.userId", select: "firstName lastName" };
 const SHARED_POPULATE = { path: "sharedWith", select: "firstName lastName" };
 
 const sharedEntryId = (entry) => String(entry?._id || entry || "").trim();
-
-const httpError = (status, message) => {
-    const error = new Error(message);
-    error.status = status;
-    return error;
-};
 
 const authorId = (log) => {
     if (!log || !log.userId) return "";
@@ -165,7 +160,7 @@ const notifyOwnerOfHelpRequest = async (log, monitoring, requesterId) => {
     const owner = await User.findById(monitoring.userId).select("email firstName lastName language");
     const teacher = await User.findById(requesterId).select("firstName lastName");
     const lang = owner?.language;
-    const teacherName = [teacher?.firstName, teacher?.lastName].filter(Boolean).join(" ") || t(lang, "a_teacher");
+    const teacherName = [teacher?.firstName, teacher?.lastName].filter(Boolean).join(" ") || translate(lang, "a_teacher");
     const logUrl = `${FRONTEND_URL}/logbooks?monitoring=${log.monitoringId}&log=${log._id}`;
 
     if (!owner?.email) {
@@ -174,9 +169,9 @@ const notifyOwnerOfHelpRequest = async (log, monitoring, requesterId) => {
 
     await sendMail({
         to: owner.email,
-        subject: t(lang, "help_subject", { name: monitoring.name }),
+        subject: translate(lang, "help_subject", { name: monitoring.name }),
         html: buildHelpRequestHtml(monitoring, teacherName, log.description, logUrl, lang),
-        text: t(lang, "help_text", { teacher: teacherName, name: monitoring.name, url: logUrl }),
+        text: translate(lang, "help_text", { teacher: teacherName, name: monitoring.name, url: logUrl }),
     });
 };
 
@@ -190,12 +185,12 @@ const notifyTeachersOfTrainerContact = async (log, monitoring, requesterId, teac
             return;
         }
         const lang = teacher.language;
-        const trainerName = [trainer?.firstName, trainer?.lastName].filter(Boolean).join(" ") || t(lang, "a_trainer");
+        const trainerName = [trainer?.firstName, trainer?.lastName].filter(Boolean).join(" ") || translate(lang, "a_trainer");
         await sendMail({
             to: teacher.email,
-            subject: t(lang, "contact_subject", { name: monitoring.name }),
+            subject: translate(lang, "contact_subject", { name: monitoring.name }),
             html: buildTrainerContactHtml(monitoring, trainerName, log.description, logUrl, lang),
-            text: t(lang, "contact_text", { trainer: trainerName, name: monitoring.name, url: logUrl }),
+            text: translate(lang, "contact_text", { trainer: trainerName, name: monitoring.name, url: logUrl }),
         });
     }));
 };

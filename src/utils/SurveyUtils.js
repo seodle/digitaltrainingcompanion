@@ -1,5 +1,5 @@
 import axios from "axios";
-import { BACKEND_URL } from "../config";
+import { BACKEND_URL, FRONTEND_URL } from "../config";
 import jwt_decode from "jwt-decode";
 import { questionBank } from '../assets/questionBank';
 import { LearningType } from "./enums";
@@ -548,6 +548,16 @@ export const moveQuestionToWorkshop = (setQuestions, questionId, targetWorkshop)
     });
 };
 
+
+/**
+ * Builds the link to complete one or several assessments (the only place where this link is built in the frontend).
+ */
+export const buildSurveyUrl = ({ userId, monitoringId, assessmentIds, link, lng, sandbox }) => {
+    const assessmentsQuery = assessmentIds
+        .map(id => `assessment[]=${id}`)
+        .join('&');
+    return `${FRONTEND_URL}/completeSurvey?userId=${userId}&monitoring=${monitoringId}&${assessmentsQuery}&link=${link}&lng=${lng}&sandbox=${sandbox}`;
+};
 
 /**
  * Builds ordered workshops from a workshops list and its questions.

@@ -24,6 +24,7 @@ import {
   Delete as DeleteIcon,
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
+  Groups as GroupsIcon,
 } from '@mui/icons-material';
 import {
   Users,
@@ -39,6 +40,7 @@ import { useMessageService } from '../../services/MessageService';
 import { useAuthUser } from '../../contexts/AuthUserContext';
 import { OptionTypes, UserType } from '../../utils/enums';
 import { loadMonitoringAndAssessments } from '../../utils/ObjectsUtils';
+import ParticipantsDialog from './ParticipantsDialog';
 
 const MonitoringCard = ({ 
     monitoring,
@@ -69,6 +71,7 @@ const MonitoringCard = ({
   const [usersWhoRedeemed, setUsersWhoRedeemed] = useState([]);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [ownerInfo, setOwnerInfo] = useState(null);
+  const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
 
   const [openSnackbar, setOpenSnackbar] = useState(false);
 
@@ -780,6 +783,19 @@ const WarningDialog = () => (
                 </MenuItem>
               </div>
             </Tooltip>
+            {isOwner && monitoring.researchEnabled && (
+                <MenuItem
+                    onClick={(e) => {
+                        setIsParticipantsOpen(true);
+                        handleMenuClose(e);
+                    }}
+                >
+                    <GroupsIcon sx={{ mr: 1.5, fontSize: 18 }} />
+                    <Typography variant="body2">
+                        {`${getMessage("label_participants")} (${monitoring.participantCount || 0})`}
+                    </Typography>
+                </MenuItem>
+            )}
             {currentUser._id === monitoring.userId && (
                 <MenuItem
                     onClick={() => {
@@ -1007,7 +1023,17 @@ const WarningDialog = () => (
         </IconButton>
       </Box>
       <WarningDialog />
-      <Snackbar 
+      {isOwner && monitoring.researchEnabled && (
+        <ParticipantsDialog
+          open={isParticipantsOpen}
+          onClose={() => setIsParticipantsOpen(false)}
+          monitoringId={monitoring._id}
+          onCountChange={(participantCount) => setMonitorings(
+            monitorings.map((m) => (m._id === monitoring._id ? { ...m, participantCount } : m))
+          )}
+        />
+      )}
+      <Snackbar
         open={openSnackbar}
         autoHideDuration={2000}
         onClose={handleCloseSnackbar}

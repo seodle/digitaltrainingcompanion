@@ -3,8 +3,8 @@ const crypto = require("crypto");
 
 const User = require("../models/userModel");
 const { validateUserCredentialsRegister } = require('../utils/passwordValidationUtils.js');
-const { sendMail, FRONTEND_URL, t } = require('./emailService');
-const { buildVerifyEmailHtml, buildResetPasswordHtml } = require('../utils/emailTemplates');
+const { sendMail, FRONTEND_URL, translate } = require('../utils/emailUtils');
+const { buildVerifyEmailHtml, buildResetPasswordHtml } = require('../utils/emailUtils');
 require('dotenv').config();
 
 /**
@@ -91,7 +91,7 @@ const registerUser = async (userData, sendEmailForVerification = true) => {
             const verifyUrl = `${FRONTEND_URL}/verifyEmail?token=${verificationToken}`;
             await sendMail({
                 to: userData.email,
-                subject: t(lang, "verify_subject"),
+                subject: translate(lang, "verify_subject"),
                 html: buildVerifyEmailHtml(verifyUrl, lang),
             });
         }
@@ -139,8 +139,8 @@ const initiatePasswordReset = async (email, language) => {
         const lang = language || user.language;
         await sendMail({
             to: email,
-            subject: t(lang, "reset_subject"),
-            text: t(lang, "reset_text", { url: resetURL }),
+            subject: translate(lang, "reset_subject"),
+            text: translate(lang, "reset_text", { url: resetURL }),
             html: buildResetPasswordHtml(resetURL, lang),
         });
 

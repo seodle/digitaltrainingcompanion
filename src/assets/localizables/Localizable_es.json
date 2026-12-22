@@ -5355,459 +5355,162 @@
         "fuzzy": 1
     },
     {
-        "term": "invitation",
-        "definition": "Invitación",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "invite_title",
-        "definition": "Estás invitado a completar un cuestionario",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "invite_body",
-        "definition": "Dedica unos minutos a completar el cuestionario siguiente para",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "open_questionnaire",
-        "definition": "Abrir el cuestionario",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "copy_link",
-        "definition": "Si el botón no funciona, copia este enlace en tu navegador:",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "invite_subject",
-        "definition": "Cuestionario para {{name}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "invite_text",
-        "definition": "Estás invitado a completar un cuestionario para {{name}}: {{url}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "page",
-        "definition": "Página {{n}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent",
-        "definition": "Enviado",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent_title",
-        "definition": "El cuestionario se ha enviado",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent_body",
-        "definition": "El cuestionario programado para",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent_body_end",
-        "definition": "se ha enviado correctamente.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "pages",
-        "definition": "Páginas",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "recipients",
-        "definition": "Destinatarios ({{n}})",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent_subject",
-        "definition": "Cuestionario enviado para {{name}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "sent_text",
-        "definition": "El cuestionario para {{name}} se ha enviado a {{emails}}.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "questionnaire",
-        "definition": "Cuestionario",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "default_purpose",
-        "definition": "Esta página forma parte del cuestionario.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "logbook",
-        "definition": "Cuaderno de bitácora",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "help_title",
-        "definition": "Un docente ha pedido tu ayuda",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "help_body",
-        "definition": "ha pedido ayuda en un mensaje del cuaderno para",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "open_logbook",
-        "definition": "Abrir el cuaderno",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "help_subject",
-        "definition": "Ayuda solicitada en el cuaderno para {{name}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "help_text",
-        "definition": "{{teacher}} ha pedido ayuda en un mensaje del cuaderno para {{name}}: {{url}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "a_teacher",
-        "definition": "Un docente",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "a_trainer",
-        "definition": "Un formador",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "contact_title",
-        "definition": "Un formador te ha contactado",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "contact_body",
-        "definition": "te ha enviado un mensaje en el cuaderno para",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "contact_subject",
-        "definition": "Un formador te ha contactado en el cuaderno de {{name}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "contact_text",
-        "definition": "{{trainer}} te ha contactado en el cuaderno de {{name}}: {{url}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reminder_title",
-        "definition": "Tienes un mensaje pendiente",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reminder_body_start",
-        "definition": "te envió un mensaje hace más de 3 días en la discusión de",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "open_discussion",
-        "definition": "Abrir la discusión",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reminder_subject",
-        "definition": "Tienes un mensaje pendiente en el cuaderno de {{name}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reminder_text",
-        "definition": "{{sender}} te envió un mensaje hace más de 3 días en el cuaderno de {{name}}: {{url}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "someone",
-        "definition": "Alguien",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "verify_subject",
-        "definition": "Verifica tu correo electrónico",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "verify_html",
-        "definition": "<p>Hola,</p><p>Haz clic en el enlace siguiente para verificar tu correo electrónico:</p><p><a href=\"{{url}}\" target=\"_blank\">Verificar correo</a></p><p>Si no has solicitado esto, ignora este correo.</p>",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reset_subject",
-        "definition": "Contraseña olvidada — instrucciones de restablecimiento",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reset_text",
-        "definition": "Para restablecer tu contraseña, haz clic en el siguiente enlace: {{url}}",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "reset_html",
-        "definition": "<p>Para restablecer tu contraseña, haz clic en el enlace siguiente:</p><a href=\"{{url}}\">Restablecer contraseña</a>",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Trainee characteristics",
-        "definition": "Recoge información de contexto sobre los participantes de esta formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Training characteristics",
-        "definition": "Describe el contexto, la organización y el diseño de la formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Immediate reactions",
-        "definition": "Recoge las primeras reacciones y la satisfacción justo después de la formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Sustainability conditions",
-        "definition": "Examina las condiciones que favorecen un uso duradero de lo aprendido.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Student characteristics",
-        "definition": "Recoge información de contexto sobre el alumnado.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Organizational conditions",
-        "definition": "Examina los factores organizativos que influyen en la formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Learning",
-        "definition": "Evalúa los conocimientos, competencias y actitudes adquiridos durante la formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Behavioral changes",
-        "definition": "Examina cómo cambian las prácticas después de la formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
-        "term": "purpose_Student learning outcomes",
-        "definition": "Evalúa los resultados de aprendizaje del alumnado relacionados con esta formación.",
-        "context": "Transactional email",
-        "term_plural": "",
-        "reference": "",
-        "comment": "",
-        "fuzzy": 1
-    },
-    {
         "term": "label_no_courses_available",
         "definition": "No se ha encontrado ningún curso. Suba su curso a AI Beacon para seleccionarlo aquí.",
         "context": "shown in the new monitoring dialog when the teacher has no course",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "label_participants",
+        "definition": "Participantes",
+        "context": "title of the participants dialog and of its menu item (research monitoring)",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_description",
+        "definition": "Añade las direcciones de correo de todos los estudiantes de este curso: pégalas desde una hoja de cálculo, o sepáralas con comas, espacios o saltos de línea. Solo se hace seguimiento de los estudiantes que dan su consentimiento.",
+        "context": "explanation at the top of the participants dialog",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_paste_placeholder",
+        "definition": "student1@school.ch, student2@school.ch, ...",
+        "context": "example shown in the box where the teacher pastes the participant emails",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_added",
+        "definition": "Añadidos",
+        "context": "number of participants just added",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_duplicates",
+        "definition": "Ya en la lista",
+        "context": "number of pasted emails that were already in the list",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_invalid",
+        "definition": "Direcciones no válidas",
+        "context": "number of pasted emails that are not valid addresses (they stay in the box)",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_empty",
+        "definition": "Aún no hay participantes.",
+        "context": "shown when a research monitoring has no participant yet",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_tracked_tooltip",
+        "definition": "Seguido: este estudiante dio su consentimiento, por lo que sus respuestas están vinculadas entre los cuestionarios. Desmarca para dejar de hacer el seguimiento.",
+        "context": "tooltip of the checked tracked checkbox of a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_not_tracked_tooltip",
+        "definition": "Sin seguimiento: aún no hay consentimiento, o se detuvo el seguimiento.",
+        "context": "tooltip of the unchecked tracked checkbox of a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_untrack_title",
+        "definition": "¿Dejar de hacer el seguimiento de este participante?",
+        "context": "title of the confirmation to stop tracking a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_untrack_message",
+        "definition": "Todas sus respuestas anteriores se conservan, pero ya no estarán vinculadas entre sí. El seguimiento no se puede volver a activar.",
+        "context": "message of the confirmation to stop tracking a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_untrack_confirm",
+        "definition": "Dejar de seguir",
+        "context": "button confirming to stop tracking a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_delete_title",
+        "definition": "¿Eliminar este participante?",
+        "context": "title of the confirmation to delete a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_delete_message",
+        "definition": "El participante se elimina de la lista y no recibirá más correos. Todas sus respuestas anteriores se conservan, pero ya no estarán vinculadas entre sí.",
+        "context": "message of the confirmation to delete a participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "participants_error_generic",
+        "definition": "Algo salió mal. Inténtalo de nuevo.",
+        "context": "generic error in the participants dialog",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "label_survey_already_completed",
+        "definition": "Ya has completado este formulario. Por favor, contacta con tu profesor.",
+        "context": "shown on the survey page when a consent form was already answered by this participant",
+        "term_plural": "",
+        "reference": "",
+        "comment": "",
+        "fuzzy": 1
+    },
+    {
+        "term": "label_assessment_type_research",
+        "definition": "Investigación",
+        "context": "name of the Research assessment type (consent, pre-test and post-test forms of a research monitoring)",
         "term_plural": "",
         "reference": "",
         "comment": "",

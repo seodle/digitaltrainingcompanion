@@ -1,6 +1,6 @@
 import axios from "axios";
 import { BACKEND_URL } from "../config";
-import { OptionTypes, AssessmentType, TEACHER_ASSESSMENT_TYPES, UserType, QuestionType } from '../utils/enums';
+import { OptionTypes, AssessmentType, TEACHER_ASSESSMENT_TYPES, UserType, QuestionType, RESEARCH_ASSESSMENT_TYPE } from '../utils/enums';
 
 // Utility function to transform monitorings
 function transformMonitorings(monitorings, userId) {
@@ -158,6 +158,8 @@ const localizeAssessmentType = (type, getMessage) => {
       return getMessage('label_assessment_type_student_characteristics');
     case AssessmentType.STUDENT_LEARNING_OUTCOMES:
       return getMessage('label_assessment_type_student_learning_outcomes');
+    case RESEARCH_ASSESSMENT_TYPE:
+      return getMessage('label_assessment_type_research');
     case "General":
       return getMessage('label_type_general');
     default:

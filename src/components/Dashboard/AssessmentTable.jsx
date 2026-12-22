@@ -59,7 +59,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 //dependencies
 import { useMessageService } from '../../services/MessageService';
 import { useAuthUser } from '../../contexts/AuthUserContext';
-import { AssessmentType, OptionTypes, UserType } from '../../utils/enums';
+import { AssessmentType, OptionTypes, UserType, RESEARCH_ASSESSMENT_TYPE } from '../../utils/enums';
 import { localizeAssessmentType } from '../../utils/ObjectsUtils';
 import { getAssessmentTypeConfig } from '../../utils/assessmentTypeConfig';
 import { buttonStyle } from '../styledComponents';
@@ -204,7 +204,8 @@ const AssessmentTable = ({
 
 
   const renderNumberFieldCell = (params, field) => {
-    const canEdit = canManageAssessment(params.row) && params.row.status !== 'Open';
+    const canEdit = canManageAssessment(params.row) && params.row.status !== 'Open'
+      && params.row.type !== RESEARCH_ASSESSMENT_TYPE; // research forms are read-only
 
     return canEdit ? (
         <Tooltip title="Click to modify the session number" placement="top">
@@ -274,8 +275,9 @@ const AssessmentTable = ({
 };
   
     const renderTextFieldCell = (params, field) => {
-    
-    const canEdit = canManageAssessment(params.row) && params.row.status !== 'Open';
+
+    const canEdit = canManageAssessment(params.row) && params.row.status !== 'Open'
+      && params.row.type !== RESEARCH_ASSESSMENT_TYPE; // research forms are read-only
 
     return canEdit ? (
         editingCell?.id === params.id && editingCell?.field === field ? (
@@ -1636,12 +1638,14 @@ const handleAssessmentPreview = (assessment) => {
         anchorEl={menuAnchorEl}
         open={Boolean(menuAnchorEl)}
         onClose={handleMenuClose}>
-       <Tooltip 
+       {/* a research form can't be copied nor deleted */}
+       {activeAssessment?.type !== RESEARCH_ASSESSMENT_TYPE && (
+       <Tooltip
           title={currentUser?.sandbox ? <Typography sx={{ fontSize: '0.9rem' }}>{getMessage("sandbox_user_cannot_copy")}</Typography> : ""}
           placement="left"
         >
           <div> {/* Wrap MenuItem in a div for tooltip to work when disabled */}
-            <MenuItem 
+            <MenuItem
               onClick={() => {
                 handleCopyAssessment(activeAssessment);
                 handleMenuClose();
@@ -1653,12 +1657,14 @@ const handleAssessmentPreview = (assessment) => {
             </MenuItem>
           </div>
         </Tooltip>
-        {activeAssessment && canManageAssessment(activeAssessment) && (
+       )}
+        {/* research forms can neither be deleted nor have their answers deleted */}
+        {activeAssessment && activeAssessment.type !== RESEARCH_ASSESSMENT_TYPE && canManageAssessment(activeAssessment) && (
           <Box>
               <MenuItem
                   onClick={() => {
-                      setEditWarningDialog({ 
-                          open: true, 
+                      setEditWarningDialog({
+                          open: true,
                           assessment: activeAssessment,
                           type: 'delete'
                       });

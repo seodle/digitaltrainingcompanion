@@ -2,8 +2,8 @@ const cron = require("node-cron");
 const Log = require("../models/logModel");
 const Monitoring = require("../models/monitoringModel");
 const User = require("../models/userModel");
-const { sendMail, FRONTEND_URL, t } = require("../services/emailService");
-const { buildChatReminderHtml } = require("../utils/emailTemplates");
+const { sendMail, FRONTEND_URL, translate } = require("../utils/emailUtils");
+const { buildChatReminderHtml } = require("../utils/emailUtils");
 const { chatPartnerId } = require("../services/logService");
 
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -32,15 +32,15 @@ const personName = (user, fallback) => {
 const sendPendingChatReminder = async (log, monitoring, lastMessage, recipient, sender) => {
     const lang = recipient.language;
     const logUrl = `${FRONTEND_URL}/logbooks?monitoring=${log.monitoringId}&log=${log._id}`;
-    const senderName = personName(sender, t(lang, "someone"));
+    const senderName = personName(sender, translate(lang, "someone"));
     const snippet = String(lastMessage.text || "").trim();
     const preview = snippet.length > 220 ? `${snippet.slice(0, 217)}…` : snippet;
 
     await sendMail({
         to: recipient.email,
-        subject: t(lang, "reminder_subject", { name: monitoring.name }),
+        subject: translate(lang, "reminder_subject", { name: monitoring.name }),
         html: buildChatReminderHtml(monitoring, senderName, preview, logUrl, lang),
-        text: t(lang, "reminder_text", { sender: senderName, name: monitoring.name, url: logUrl }),
+        text: translate(lang, "reminder_text", { sender: senderName, name: monitoring.name, url: logUrl }),
     });
 };
 

@@ -3,7 +3,7 @@ const fs = require('fs');
 const SVGtoPDF = require('svg-to-pdfkit');
 const QRCode = require('qrcode');
 const logoSvg = fs.readFileSync('./assets/logo.svg', 'utf8');
-const groupByWorkshop = require('./groupByWorkshop');
+const groupByWorkshop = require('./reportUtils');
 
 const FRONTEND_URL = process.env.NODE_ENV === "production" ? process.env.FRONTEND_URL_PRODUCTION : process.env.FRONTEND_URL_DEVELOPMENT;
 

@@ -18,7 +18,7 @@ import AssessmentsTable from '../../../components/old/AssessmentsTable';
 import Sidebar from "../../global/Sidebar";
 import Topbar from "../../global/Topbar";
 import Footer from "../../global/Footer";
-import { FRONTEND_URL } from "../../../config";
+import { buildSurveyUrl } from "../../../utils/SurveyUtils";
 import { BACKEND_URL } from "../../../config";
 import { useMessageService } from '../../../services/MessageService';
 import { useLanguage } from '../../../contexts/LanguageContext';
@@ -129,16 +129,18 @@ const Dashboard = () => {
       );
     });
   
-    // Build the assessmentsQuery string in the desired order
-    const assessmentsQuery = filteredAssessmentIds
-      .map(id => `assessment[]=${id}`)
-      .join('&');
-  
     const token = localStorage.getItem('token');
     const decodedToken = jwt_decode(token);
     const sandbox = decodedToken.sandbox;
-  
-    return `${FRONTEND_URL}/completeSurvey?userId=${currentUser._id}&monitoring=${currentMonitoringId}&${assessmentsQuery}&link=${isLinked}&lng=${languageCode}&sandbox=${sandbox}`;
+
+    return buildSurveyUrl({
+      userId: currentUser._id,
+      monitoringId: currentMonitoringId,
+      assessmentIds: filteredAssessmentIds,
+      link: isLinked,
+      lng: languageCode,
+      sandbox,
+    });
   };
 
   /**

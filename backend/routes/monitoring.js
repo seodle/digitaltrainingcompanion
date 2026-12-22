@@ -1,11 +1,12 @@
 const router = require("express").Router();
 const Monitoring = require('../models/monitoringModel');
-const { requireMonitoringOwner, requireMonitoringOwnerOrRedeemer, requireTeacherTrainer } = require('../middleware/authorization');
+const { requireMonitoringOwner, requireMonitoringOwnerOrRedeemer, requireMonitoringOrAssessmentOwner } = require('../middleware/authorization');
 const { stopSharingMonitoring, startSharingMonitoring } = require('../services/monitoringService');
 
-const { createMonitoring, getMonitoringsByUserId, deleteMonitoring, updateMonitoring, getMonitoringById, getUsersByRedeemedCode } = require('../services/monitoringService');
+const { createMonitoring, getMonitoringsByUserId, deleteMonitoring, updateMonitoringDetails, getMonitoringById, getUsersByRedeemedCode } = require('../services/monitoringService');
 const { deleteAssessmentsFromMonitoring } = require('../services/assessmentService');
-const { getEmailSchedule, updateEmailSchedule, cancelEmailSchedule } = require('../services/emailScheduleService');
+const { getEmailSchedule, updateEmailSchedule, cancelEmailSchedule } = require('../services/monitoringService');
+const { listParticipants, addParticipants, updateParticipantEmail, untrackParticipant, deleteParticipant } = require('../services/monitoringService');
 
 require("dotenv").config();
 
@@ -53,14 +54,10 @@ router.put("/:monitoringId", requireMonitoringOwner('monitoringId'), async (req,
   const updatedMonitoringData = req.body;
 
   try {
-    // Calls the updateMonitoring function with the monitoring ID and updated data
-    const { status, data } = await updateMonitoring(monitoringId, updatedMonitoringData);
+    // Only the name and the description can be changed here (see updateMonitoringDetails)
+    const updatedMonitoring = await updateMonitoringDetails(monitoringId, updatedMonitoringData);
 
-    if (status === 'error') {
-      return res.status(404).json({ error: data.message });
-    }
-
-    res.json(data); // Sends the updated monitoring document as the response
+    res.json(updatedMonitoring); // Sends the updated monitoring document as the response
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "An error occurred while updating the assessment" });
@@ -155,7 +152,7 @@ router.get("/:monitoringId", requireMonitoringOwnerOrRedeemer('monitoringId'), a
   }
 });
 
-router.get("/:monitoringId/email-schedule", requireTeacherTrainer, requireMonitoringOwnerOrRedeemer('monitoringId'), async (req, res) => {
+router.get("/:monitoringId/email-schedule", requireMonitoringOrAssessmentOwner('monitoringId'), async (req, res) => {
   try {
     const schedule = await getEmailSchedule(req.params.monitoringId);
     return res.json(schedule);
@@ -166,15 +163,16 @@ router.get("/:monitoringId/email-schedule", requireTeacherTrainer, requireMonito
   }
 });
 
-router.put("/:monitoringId/email-schedule", requireTeacherTrainer, requireMonitoringOwnerOrRedeemer('monitoringId'), async (req, res) => {
+router.put("/:monitoringId/email-schedule", requireMonitoringOrAssessmentOwner('monitoringId'), async (req, res) => {
   try {
-    const { emails, assessmentIds, scheduledSendAt, language } = req.body || {};
+    const { assessmentIds, scheduledSendAt, language, excludedParticipantIds, sendNow } = req.body || {};
     const schedule = await updateEmailSchedule(req.params.monitoringId, {
-      emails,
       assessmentIds,
       scheduledSendAt,
       language,
-    });
+      excludedParticipantIds,
+      sendNow,
+    }, req.user._id);
     return res.json(schedule);
   } catch (error) {
     console.error("Error updating email schedule:", error);
@@ -183,7 +181,7 @@ router.put("/:monitoringId/email-schedule", requireTeacherTrainer, requireMonito
   }
 });
 
-router.put("/:monitoringId/email-schedule/cancel", requireTeacherTrainer, requireMonitoringOwnerOrRedeemer('monitoringId'), async (req, res) => {
+router.put("/:monitoringId/email-schedule/cancel", requireMonitoringOrAssessmentOwner('monitoringId'), async (req, res) => {
   try {
     const { assessmentIds } = req.body || {};
     const schedule = await cancelEmailSchedule(req.params.monitoringId, assessmentIds);
@@ -218,6 +216,66 @@ router.get("/:monitoringId/followers", requireMonitoringOwner('monitoringId'), a
   } catch (error) {
     console.error('Error fetching followers:', error);
     return res.status(500).json({ message: 'Error fetching followers' });
+  }
+});
+
+/**
+ * Research participants. Owner only. The responses only contain `{ id, email, tracked }`:
+ * a participant's record id is never sent to a client.
+ * Mounted at /monitorings
+ * Paths: /:monitoringId/participants[/:participantId[/untrack]]
+ */
+const sendParticipantError = (res, error) => {
+  const status = error.status || 500;
+  if (status === 500) {
+    console.error('Participants route error:', error);
+  }
+  return res.status(status).json({ error: status === 500 ? 'Server error' : error.message });
+};
+
+router.get("/:monitoringId/participants", requireMonitoringOwner('monitoringId'), async (req, res) => {
+  try {
+    res.json({ participants: await listParticipants(req.params.monitoringId) });
+  } catch (error) {
+    sendParticipantError(res, error);
+  }
+});
+
+// body: { emails: "free text, emails separated by commas, semicolons, spaces, tabs or line breaks" }
+router.post("/:monitoringId/participants", requireMonitoringOwner('monitoringId'), async (req, res) => {
+  try {
+    res.json(await addParticipants(req.params.monitoringId, req.body?.emails));
+  } catch (error) {
+    sendParticipantError(res, error);
+  }
+});
+
+// body: { email }
+router.put("/:monitoringId/participants/:participantId", requireMonitoringOwner('monitoringId'), async (req, res) => {
+  try {
+    const { monitoringId, participantId } = req.params;
+    res.json({ participant: await updateParticipantEmail(monitoringId, participantId, req.body?.email) });
+  } catch (error) {
+    sendParticipantError(res, error);
+  }
+});
+
+router.put("/:monitoringId/participants/:participantId/untrack", requireMonitoringOwner('monitoringId'), async (req, res) => {
+  try {
+    const { monitoringId, participantId } = req.params;
+    res.json({ participant: await untrackParticipant(monitoringId, participantId) });
+  } catch (error) {
+    sendParticipantError(res, error);
+  }
+});
+
+router.delete("/:monitoringId/participants/:participantId", requireMonitoringOwner('monitoringId'), async (req, res) => {
+  try {
+    const { monitoringId, participantId } = req.params;
+    await deleteParticipant(monitoringId, participantId);
+    res.json({ success: true });
+  } catch (error) {
+    sendParticipantError(res, error);
   }
 });
 

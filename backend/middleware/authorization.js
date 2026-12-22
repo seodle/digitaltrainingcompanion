@@ -155,6 +155,47 @@ const requireMonitoringOwnerOrRedeemer = (paramName = 'monitoringId') => {
     };
 };
 
+// passes for the monitoring owner, or for the owner of AT LEAST ONE of the assessments listed in
+// req.body.assessmentIds (in case of several linked assessments which can have different owners, so one is enough).
+// Without assessmentIds in the body (GET status), an owner of at least one assessment of the
+// monitoring passes. The service still checks that every listed assessment belongs to the monitoring.
+const requireMonitoringOrAssessmentOwner = (paramName = 'monitoringId') => {
+    return async (req, res, next) => {
+        try {
+            const requesterId = req.user && req.user._id;
+            if (!requesterId) {
+                return res.status(401).json({ error: 'Authentication required' });
+            }
+            const monitoringId = String(req.params?.[paramName] || '').trim();
+            if (!monitoringId) {
+                return res.status(400).json({ error: `Missing ${paramName}` });
+            }
+            const monitoring = await Monitoring.findById(monitoringId).select('userId');
+            if (!monitoring) {
+                return res.status(404).json({ error: 'Monitoring not found' });
+            }
+            if (String(monitoring.userId) === String(requesterId)) {
+                return next();
+            }
+
+            const rawIds = req.body?.assessmentIds;
+            if (rawIds === undefined) {
+                const ownsOne = await Assessment.exists({ monitoringId, userId: requesterId });
+                return ownsOne ? next() : res.status(403).json({ error: 'Forbidden' });
+            }
+            const ids = Array.isArray(rawIds) ? rawIds.map((id) => String(id || '').trim()).filter(Boolean) : [];
+            if (ids.length === 0) {
+                return res.status(400).json({ error: 'At least one assessment is required' });
+            }
+            const ownsOne = await Assessment.exists({ _id: { $in: ids }, monitoringId, userId: requesterId });
+            return ownsOne ? next() : res.status(403).json({ error: 'Forbidden' });
+        } catch (err) {
+            console.error('Monitoring/assessment ownership check failed:', err);
+            return res.status(500).json({ error: 'Server error' });
+        }
+    };
+};
+
 // Ensure the authenticated user owns the assessment (factory; supports 'assessmentId' or 'responseId')
 const requireAssessmentOwner = (paramName = 'assessmentId') => {
     return async (req, res, next) => {
@@ -456,6 +497,7 @@ module.exports = {
     requireTeacherTrainer,
     requireMonitoringOwner,
     requireMonitoringOwnerOrRedeemer,
+    requireMonitoringOrAssessmentOwner,
     requireAssessmentOwner,
     requireAssessmentOwnerOrTrainerOnMonitoring,
     requireLogOwner,

@@ -44,6 +44,7 @@ import { FRONTEND_URL } from "../../config";
 import { BACKEND_URL } from "../../config";
 import { useAuthUser } from '../../contexts/AuthUserContext';
 import { UserType } from '../../utils/enums';
+import { buildSurveyUrl } from '../../utils/SurveyUtils';
 import { buttonStyle } from '../styledComponents';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -128,11 +129,15 @@ const SharingAssessments = ({
 
     const decodedToken = jwt_decode(token);
     const sandbox = decodedToken.sandbox;
-    const assessmentsQuery = selectedAssessmentsIds
-      .map(id => `assessment[]=${id}`)
-      .join('&');
 
-    return `${FRONTEND_URL}/completeSurvey?userId=${currentUser._id}&monitoring=${currentMonitoringId}&${assessmentsQuery}&link=${isLinked}&lng=${languageCode}&sandbox=${sandbox}`;
+    return buildSurveyUrl({
+      userId: currentUser._id,
+      monitoringId: currentMonitoringId,
+      assessmentIds: selectedAssessmentsIds,
+      link: isLinked,
+      lng: languageCode,
+      sandbox,
+    });
   } catch (error) {
     console.error('Error generating QR value:', error);
     return fallback;

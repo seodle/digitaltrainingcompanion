@@ -1,4 +1,4 @@
-import { AssessmentType } from './enums';
+import { AssessmentType, RESEARCH_ASSESSMENT_TYPE } from './enums';
 
 export const assessmentTypeConfigs = {
     [AssessmentType.TRAINEE_CHARACTERISTICS]: {
@@ -45,6 +45,11 @@ export const assessmentTypeConfigs = {
         color: '#009688',
         icon: '📊',
         name: 'label_assessment_type_student_learning_outcomes',
+    },
+    [RESEARCH_ASSESSMENT_TYPE]: {
+        color: '#607D8B',
+        icon: '🔬',
+        name: 'label_assessment_type_research',
     },
 };
 
